@@ -654,7 +654,7 @@ thinking-orb { display: inline-block; margin: -3px 0; vertical-align: middle; }
   background: var(--tool-bg);
   color: var(--tool-text);
   margin-bottom: -1px;
-  padding-bottom: calc(var(--tool-space-2) + 1px);
+  padding-bottom: var(--tool-space-3);
 }
 
 /* ============================================================
