@@ -7,7 +7,7 @@ Standalone browser utilities — each tool is a self-contained HTML file, zero b
 | [Pravah](pravah/) | Stream video and music between your phone and laptop over the same Wi-Fi — pick files on one device, play them on the other, with seeking. Works both ways. Includes an optional offline `serve.py`. |
 | [Rin Ledger](rin-ledger/) | Home loan amortization calculator — track payoff, prepayments, and rent-vs-buy math. |
 | [Vahak](vahak-uploader/) | Mass uploader to Google Drive — mirror a local folder tree, file by file. |
-| [Sandesh](sandesh/) | Device-to-device file transfer via WebRTC. Pair devices with an 8-digit code and send files directly browser-to-browser. |
+| [Sandesh](sandesh/) | Nearby-device file transfer, chat and media streaming on the same Wi-Fi — run `python3 serve.py`, every device sees a live list and connects with one tap, no codes or internet. Also works standalone via an 8-digit code. `dlna.py` casts a file to a TV over DLNA. |
 | [Drishti](drishti/) | Read-only file scanner. Point it at a folder and it reports which files fail to open — nothing is modified. |
 | [Badhai](badhai/) | Video-to-audio converter — browser-based via FFmpeg.wasm. Drop video, pick format, download. |
 | [Rachna](rachna/) | JSON / YAML / CSV formatter, validator & converter. Paste or drop, auto-detect, pretty-print, convert. |

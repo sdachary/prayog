@@ -33,11 +33,12 @@ describe('thinking-orbs Phase 2', () => {
     });
   }
 
-  it('hero uses the 64px breathing orb with hidden status text', () => {
+  it('hero no longer uses decorative breathing orb (unslop Pass 3)', () => {
     const html = read('index.html');
     assert.ok(html.includes(ENGINE) && html.includes(HELPER));
-    assert.ok(html.includes('<thinking-orb state="breathing" size="64" aria-hidden="true">'));
-    assert.match(html, /<span class="sr-only" role="status">/, 'screen-reader status is present');
+    // Hero no longer has decorative breathing orb — removed per unslop Pass 3 (Icons)
+    assert.ok(!html.includes('<thinking-orb state="breathing" size="64" aria-hidden="true">'));
+    // sr-only utility still defined for tool pages
     assert.ok(read('assets/landing.css').includes('.sr-only'), 'sr-only utility is defined');
   });
 

@@ -38,7 +38,7 @@ jobs:
       - name: Lint JS
         run: npx eslint "**/*.js"
       - name: Check for broken links
-        run: npx lychee --verbose --max-concurrency 10 "**/*.html"
+        run: npm run check:links
       - name: Install Playwright
         run: npx playwright install --with-deps chromium
       - name: Accessibility (axe)

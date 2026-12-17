@@ -29,7 +29,7 @@ prayog/
 ├── ARCHITECTURE.md    This file
 ├── TOOLS.md           Detailed tool reference
 ├── ROADMAP.md         Progress and future plans
-├── sandesh/           WebRTC file transfer
+├── sandesh/           Nearby-device transfer (index.html, serve.py, dlna.py)
 ├── pravah/            Phone ⇄ laptop media streaming (index.html, sw.js, serve.py)
 ├── drishti/           Read-only file scanner
 ├── badhai/            Video-to-audio via FFmpeg.wasm
@@ -109,6 +109,12 @@ Rules for using it:
   sparse 8-dot constellation, so reserve it for a moment that earns it.
 
 Provenance, licence, and how to regenerate: `assets/vendor/README.md`.
+
+### Sandesh local mode (`sandesh/serve.py`)
+
+Serve.py is an optional local helper — the static page still works without it. It serves the site root, registers each browser tab as a device, and pushes presence + signaling over Server-Sent Events (`GET /api/events`); clients post offers/answers/ICE candidates to `/api/signal`. The page falls back to PeerJS + 8-digit codes when `/api/hello` is unavailable. Media playback uses `/stream/<peer>/<file>/<name>` — the helper forwards the Range request to the sharer over SSE and the sharer returns bytes via `POST /api/stream`, so no service worker is needed. Host-header and JSON-content-type checks keep random web pages from driving the helper.
+
+`sandesh/dlna.py` is separate: SSDP discovery + SOAP `AVTransport` calls, with a stdlib Range-capable HTTP server for the media.
 
 ### Tools that need a service worker (`pravah/`)
 
