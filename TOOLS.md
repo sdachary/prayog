@@ -56,9 +56,10 @@
 
 | | |
 |---|---|
-| **What** | Send files between two browsers only after the receiver accepts each batch (per-batch folder or downloads destination). Chat tab with end-to-end encrypted ephemeral messages (ECDH + AES-GCM, safety-number verification). Pair devices with an 8-digit code. |
-| **Dependencies** | PeerJS 1.5.4 (signaling only — no file/chat data passes through it); WebCrypto (native) |
-| **Limits** | Works over the internet when STUN/TURN can find a path (a TURN relay on oradev covers symmetric NAT); very restrictive networks may still fail. Large files limited by browser memory. Chat messages vanish on disconnect. |
+| **What** | Send files between two browsers only after the receiver accepts each batch (per-batch folder or downloads destination). Chat tab with end-to-end encrypted ephemeral messages (ECDH + AES-GCM, safety-number verification). Media tab streams video/audio without copying the file. **Local mode:** `python3 sandesh/serve.py` serves the page and a small presence/signaling bus; every device on the same Wi-Fi appears in a live list and connects with one tap — no codes, no internet. **Cloud mode:** static hosting falls back to an 8-digit code or QR via PeerJS. |
+| **Dependencies** | PeerJS 1.5.4 loaded only in cloud mode (signaling only — no file/chat data passes through it); WebCrypto (native) |
+| **Companion scripts** | `sandesh/serve.py` — stdlib HTTP + SSE bus, also proxies HTTP Range for the media player. `sandesh/dlna.py` — SSDP discovery + SOAP `AVTransport` push to any DLNA renderer (`--list`, `--next`, `--device`); needs `requests`. |
+| **Limits** | Local mode needs one device on the network to run `serve.py`; media playback requires the sharer's tab to stay open. Cloud mode works over the internet when STUN/TURN can find a path; very restrictive networks may still fail. Large files limited by browser memory. Chat messages vanish on disconnect. |
 
 ---
 
